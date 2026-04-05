@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import DashboardLayout from "@/components/layout/DashboardLayout";
-import { adminService, User } from "@/services/admin";
+import { adminService, User, Booking, Review } from "@/services/admin";
 import { toast } from "sonner";
 
 /* ── Helpers ── */
@@ -53,7 +53,7 @@ export default function AdminUserActivity() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState<User | null>(null);
-  const [activity, setActivity] = useState<{ bookings: any /* eslint-disable-line @typescript-eslint/no-explicit-any */[]; reviews: any /* eslint-disable-line @typescript-eslint/no-explicit-any */[] } | null>(null);
+  const [activity, setActivity] = useState<{ bookings: Booking[]; reviews: Review[] } | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [tab, setTab] = useState("bookings");
 
@@ -75,12 +75,12 @@ export default function AdminUserActivity() {
         setIsLoading(false);
       }
     })();
-  }, [id]);
+  }, [id, navigate]);
 
-  const bookings: any /* eslint-disable-line @typescript-eslint/no-explicit-any */[] = Array.isArray(activity?.bookings) ? activity.bookings : [];
-  const reviews: any /* eslint-disable-line @typescript-eslint/no-explicit-any */[] = Array.isArray(activity?.reviews) ? activity.reviews : [];
+  const bookings: Booking[] = Array.isArray(activity?.bookings) ? activity.bookings : [];
+  const reviews: Review[] = Array.isArray(activity?.reviews) ? activity.reviews : [];
 
-  const totalSpent = bookings.reduce((sum, b) => sum + parseFloat(b.total_price || 0), 0);
+  const totalSpent = bookings.reduce((sum, b) => sum + (Number(b.total_price) || 0), 0);
   const avgRating = reviews.length
     ? (reviews.reduce((s, r) => s + Number(r.rating), 0) / reviews.length).toFixed(1)
     : "—";
@@ -206,7 +206,7 @@ export default function AdminUserActivity() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {bookings.map((b: any /* eslint-disable-line @typescript-eslint/no-explicit-any */) => (
+                  {bookings.map((b: Booking) => (
                     <div
                       key={b.id}
                       className="flex flex-col gap-3 rounded-xl border border-gray-100 bg-gray-50 p-5 hover:border-gray-200 transition-colors sm:flex-row sm:items-start sm:justify-between"
@@ -241,7 +241,7 @@ export default function AdminUserActivity() {
                         )}
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-xl font-bold text-primary">GH₵ {parseFloat(b.total_price || 0).toLocaleString()}</p>
+                        <p className="text-xl font-bold text-primary">GH₵ {Number(b.total_price || 0).toLocaleString()}</p>
                         <p className="text-xs text-gray-400 mt-0.5">
                           {new Date(b.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                         </p>
@@ -262,7 +262,7 @@ export default function AdminUserActivity() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {reviews.map((r: any /* eslint-disable-line @typescript-eslint/no-explicit-any */) => (
+                  {reviews.map((r: Review) => (
                     <div
                       key={r.id}
                       className="rounded-xl border border-gray-100 bg-gray-50 p-5 hover:border-gray-200 transition-colors"

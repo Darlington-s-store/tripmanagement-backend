@@ -57,6 +57,23 @@ TripEase Ghana is a comprehensive trip planning platform designed to help travel
 - [Setup Guide](SETUP.md) - How to setup the project.
 - [Implementation Status](IMPLEMENTATION_STATUS.md) - Current progress and features.
 
+## Deployment
+
+Deploy to Render with both frontend and backend:
+
+**Quick Start** (5 minutes)
+- See [RENDER_QUICK_START.md](RENDER_QUICK_START.md) for a fast overview.
+
+**Detailed Guide** (complete walkthrough)
+- See [RENDER_DEPLOYMENT_GUIDE.md](RENDER_DEPLOYMENT_GUIDE.md) for step-by-step instructions.
+
+**Deployment Checklist**
+- Use [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) to ensure nothing is missed.
+
+**Configuration Files**
+- `render.yaml` - Render service configuration for automatic deployment
+- `Procfile` - Alternative start command configuration
+
 ## License
 
 &copy; ${new Date().getFullYear()} TripEase Ghana. All rights reserved.
